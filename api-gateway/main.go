@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"net"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -18,9 +19,12 @@ func authMiddleware(jwtKey []byte) gin.HandlerFunc {
 		c.Request.Header.Del("X-User-Id")
 		c.Request.Header.Del("X-User-Role")
 		c.Request.Header.Del("X-Gateway-Token")
+		c.Request.Header.Del("X-Client-IP")
+		clientIP, _, _ := net.SplitHostPort(c.Request.RemoteAddr)
+		c.Request.Header.Set("X-Client-IP", clientIP)
 		path := c.Request.URL.Path
-		if (c.Request.Method == "POST" && (path == "/api/v1/identity/auth/login" || path == "/api/v1/identity/auth/register")) ||
-			path == "/health" || (c.Request.Method == "GET" && path == "/api/v1/payment/checkout/return") ||
+		if (c.Request.Method == "POST" && (path == "/api/v1/identity/auth/login" || path == "/api/v1/identity/auth/register" || path == "/api/v1/identity/auth/passkeys/login/begin" || path == "/api/v1/identity/auth/passkeys/login/finish")) ||
+			(c.Request.Method == "GET" && path == "/api/v1/identity/auth/passkeys/capabilities") || path == "/health" || (c.Request.Method == "GET" && path == "/api/v1/payment/checkout/return") ||
 			strings.HasPrefix(path, "/api/v1/admin/") { // Admin has its own Basic Auth
 			c.Next()
 			return

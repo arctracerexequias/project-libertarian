@@ -20,6 +20,7 @@ dependencies:
   latlong2: ^0.9.1
   web_socket_channel: ^3.0.3
   local_auth: ^2.2.0
+  passkeys: ^2.23.1
 
 dev_dependencies:
   flutter_test:

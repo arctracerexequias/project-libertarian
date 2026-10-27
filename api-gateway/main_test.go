@@ -63,3 +63,30 @@ func TestGatewayRequiresExpiryAndClearsPublicIdentity(t *testing.T) {
 		t.Fatal("public route retained identity")
 	}
 }
+
+func TestPasskeyRoutesAndTrustedClientAddress(t *testing.T) {
+	r := gin.New()
+	r.Use(authMiddleware([]byte(strings.Repeat("k", 32))))
+	r.Any("/*path", func(c *gin.Context) { c.String(200, c.GetHeader("X-Client-IP")+":"+c.GetHeader("X-User-Id")) })
+	for _, tc := range []struct {
+		method, path string
+		code         int
+	}{
+		{"GET", "/capabilities", 200}, {"POST", "/login/begin", 200}, {"POST", "/login/finish", 200},
+		{"GET", "/login/begin", 401}, {"POST", "/register/begin", 401}, {"POST", "/register/finish", 401}, {"POST", "/remove", 401}, {"GET", "", 401},
+	} {
+		req := httptest.NewRequest(tc.method, "/api/v1/identity/auth/passkeys"+tc.path, nil)
+		req.RemoteAddr = "192.0.2.5:1234"
+		req.Header.Set("X-Client-IP", "forged")
+		req.Header.Set("X-Forwarded-For", "forged")
+		req.Header.Set("X-User-Id", "forged")
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		if w.Code != tc.code {
+			t.Fatalf("%s %s: %d", tc.method, tc.path, w.Code)
+		}
+		if w.Code == 200 && w.Body.String() != "192.0.2.5:" {
+			t.Fatal("client headers trusted", w.Body.String())
+		}
+	}
+}

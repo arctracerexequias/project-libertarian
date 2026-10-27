@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'network_service.dart';
 import 'models.dart';
+import 'passkey_service.dart';
 
 class AuthService {
   static final AuthService _instance = AuthService._internal();
@@ -58,20 +59,26 @@ class AuthService {
       });
 
       if (response.statusCode == 200) {
-        final token = response.data['token'];
-        await _storage.write(key: 'jwt_token', value: token);
-
-        final profile = UserProfile.fromJson(response.data['user']);
-        _currentUser = profile;
-        _userController.add(_currentUser);
-
-        NetworkService().notifyAuthenticated();
-        return profile;
+        return await acceptSession(Map<String, dynamic>.from(response.data));
       }
     } catch (e) {
       print('Login error: $e');
     }
     return null;
+  }
+
+  Future<UserProfile> loginWithPasskey() async {
+    return acceptSession(await PasskeyService().signIn());
+  }
+
+  Future<UserProfile> acceptSession(Map<String, dynamic> data) async {
+    final token = data['token'] as String;
+    final profile = UserProfile.fromJson(data['user']);
+    await _storage.write(key: 'jwt_token', value: token);
+    _currentUser = profile;
+    _userController.add(profile);
+    NetworkService().notifyAuthenticated();
+    return profile;
   }
 
   Future<UserProfile?> getProfile() async {

@@ -69,3 +69,5 @@ Built to empower MSMEs through free-market efficiency, reputation-based trust, a
 ## Release and verification
 
 Read [security and release notes](docs/security-and-release-notes.md) before upgrading an existing database or enabling online payments. Run `scripts/test-backend.sh` for Go tests; set `TEST_DATABASE_URL` to enable database regressions. Run `flutter test` in each mobile package.
+
+Optional self-hosted passwordless sign-in: see [passkey setup](docs/passkeys-setup.md). Passkeys are disabled until a relying-party domain and app associations are configured.

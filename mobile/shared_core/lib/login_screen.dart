@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'auth_service.dart';
 import 'register_screen.dart';
 import 'biometric_service.dart';
-
+import 'models.dart';
+import 'passkey_service.dart';
+import 'package:passkeys/exceptions.dart';
 
 class LoginScreen extends StatefulWidget {
   final String role;
   final VoidCallback onLoginSuccess;
 
-  const LoginScreen({super.key, required this.role, required this.onLoginSuccess});
+  const LoginScreen(
+      {super.key, required this.role, required this.onLoginSuccess});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -22,9 +25,34 @@ class _LoginScreenState extends State<LoginScreen> {
 
   final _biometricService = BiometricService();
 
-  void _login() async {
+  late final Future<bool> _passkeysAvailable = PasskeyService().isAvailable();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _login([bool passkey = false]) async {
     setState(() => _isLoading = true);
-    final user = await _authService.login(_emailController.text, _passwordController.text);
+    UserProfile? user;
+    try {
+      user = passkey
+          ? await _authService.loginWithPasskey()
+          : await _authService.login(
+              _emailController.text, _passwordController.text);
+    } on PasskeyAuthCancelledException {
+      if (mounted) setState(() => _isLoading = false);
+      return;
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(passkeyErrorMessage(e))));
+      return;
+    }
+    if (!mounted) return;
     setState(() => _isLoading = false);
 
     if (user != null) {
@@ -51,13 +79,15 @@ class _LoginScreenState extends State<LoginScreen> {
             );
           }
         } else if (user.role == 'customer' && user.isVerified) {
-          final bool alreadyEnabled = await _biometricService.isBiometricsEnabled();
+          final bool alreadyEnabled =
+              await _biometricService.isBiometricsEnabled();
           if (!alreadyEnabled && mounted) {
             final bool? enable = await showDialog<bool>(
               context: context,
               builder: (context) => AlertDialog(
-                title: const Text('Enable Biometric Login?'),
-                content: const Text('Enjoy passwordless login on your next visit.'),
+                title: const Text('Enable App Lock?'),
+                content: const Text(
+                    'Use your device security to unlock your saved session.'),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context, false),
@@ -76,10 +106,11 @@ class _LoginScreenState extends State<LoginScreen> {
           }
         }
       }
-      widget.onLoginSuccess();
+      if (mounted) widget.onLoginSuccess();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login failed. Please check your credentials.')),
+        const SnackBar(
+            content: Text('Login failed. Please check your credentials.')),
       );
     }
   }
@@ -95,13 +126,15 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             TextField(
               controller: _emailController,
-              decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Email', border: OutlineInputBorder()),
               keyboardType: TextInputType.emailAddress,
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _passwordController,
-              decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Password', border: OutlineInputBorder()),
               obscureText: true,
             ),
             const SizedBox(height: 24),
@@ -115,11 +148,22 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: const Text('Login'),
                     ),
                   ),
+            FutureBuilder<bool>(
+              future: _passkeysAvailable,
+              builder: (context, snapshot) => snapshot.data == true
+                  ? OutlinedButton.icon(
+                      onPressed: _isLoading ? null : () => _login(true),
+                      icon: const Icon(Icons.key),
+                      label: const Text('Sign in with a passkey'),
+                    )
+                  : const SizedBox.shrink(),
+            ),
             TextButton(
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => RegisterScreen(role: widget.role)),
+                  MaterialPageRoute(
+                      builder: (context) => RegisterScreen(role: widget.role)),
                 );
               },
               child: const Text('Don\'t have an account? Register'),

@@ -1,6 +1,6 @@
 # ODG passwordless authentication implementation plan
 
-Status: design prepared; passwordless authentication is not implemented or enabled.
+Status: the existing-account passkey phase is implemented but disabled until a domain is configured. See [passkey setup](passkeys-setup.md). WhatsApp/Viber and phone-based onboarding remain planned.
 Requested channels: WhatsApp and Viber verification codes, plus passkeys. SMS fallback is not assumed.
 
 ## Current integration points

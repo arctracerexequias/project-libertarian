@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'auth_service.dart';
 import 'models.dart';
 import 'biometric_service.dart';
+import 'passkeys_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -399,6 +400,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        ListTile(
+          leading: const Icon(Icons.key),
+          title: const Text('Passkeys'),
+          subtitle: const Text('Manage passwordless sign-in'),
+          onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const PasskeysScreen())),
+        ),
         const Text('Security Settings',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
@@ -406,7 +414,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           if (_profile!.role == 'customer') ...[
             if (_profile!.isVerified)
               SwitchListTile(
-                title: const Text('Biometric Login'),
+                title: const Text('App Lock'),
                 value: _biometricsEnabled,
                 onChanged: (bool value) async {
                   await _biometricService.setBiometricsEnabled(value);
@@ -415,7 +423,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               )
             else
               const ListTile(
-                  title: Text('Biometric Login'),
+                  title: Text('App Lock'),
                   subtitle: Text('Verification required'),
                   trailing: Icon(Icons.lock_outline, color: Colors.grey)),
           ] else ...[

@@ -7,6 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/service-marketplace/identity-service/internal/handler/http"
+	"github.com/service-marketplace/identity-service/internal/passkey"
 	"github.com/service-marketplace/identity-service/internal/repository/postgres"
 	"github.com/service-marketplace/identity-service/internal/service"
 	"github.com/service-marketplace/shared-contracts/pkg/database"
@@ -38,7 +39,14 @@ func main() {
 		c.JSON(200, gin.H{"status": "up", "service": "identity-service"})
 	})
 
+	webAuthn, err := passkey.Configure(os.Getenv("WEBAUTHN_RP_ID"), os.Getenv("WEBAUTHN_ORIGINS"), os.Getenv("WEBAUTHN_DEV_LOCALHOST") == "true")
+	if err != nil {
+		log.Fatalf("Invalid passkey configuration: %v", err)
+	}
+	passkeys := passkey.New(webAuthn, dbPool, userRepo, os.Getenv("JWT_SECRET"))
+	go passkeys.Cleanup(context.Background())
 	auth := r.Group("/auth")
+	passkeys.RegisterRoutes(auth)
 	{
 		auth.POST("/register", authHandler.Register)
 		auth.POST("/login", authHandler.Login)
