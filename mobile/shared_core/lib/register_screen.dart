@@ -17,14 +17,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _authService = AuthService();
   bool _isLoading = false;
 
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
   void _register() async {
+    if (_isLoading) return;
+    if (_nameController.text.trim().isEmpty ||
+        !_emailController.text.trim().contains('@') ||
+        _passwordController.text.length < 8) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text(
+            'Enter your name, a valid email, and a password of at least 8 characters.'),
+      ));
+      return;
+    }
     setState(() => _isLoading = true);
     final profile = await _authService.register(
-      email: _emailController.text,
+      email: _emailController.text.trim(),
       password: _passwordController.text,
-      fullName: _nameController.text,
+      fullName: _nameController.text.trim(),
       role: widget.role,
     );
+    if (!mounted) return;
     setState(() => _isLoading = false);
 
     if (profile != null) {
@@ -34,7 +53,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Registration failed. Email might be taken.')),
+        const SnackBar(
+            content: Text('Registration failed. Email might be taken.')),
       );
     }
   }
@@ -47,22 +67,26 @@ class _RegisterScreenState extends State<RegisterScreen> {
         padding: const EdgeInsets.all(24.0),
         child: Column(
           children: [
-            const Icon(Icons.app_registration, size: 80, color: Colors.indigo),
+            Icon(Icons.app_registration,
+                size: 80, color: Theme.of(context).colorScheme.primary),
             const SizedBox(height: 24),
             TextField(
               controller: _nameController,
-              decoration: const InputDecoration(labelText: 'Full Name', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Full Name', border: OutlineInputBorder()),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _emailController,
-              decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Email', border: OutlineInputBorder()),
               keyboardType: TextInputType.emailAddress,
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _passwordController,
-              decoration: const InputDecoration(labelText: 'Password', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Password', border: OutlineInputBorder()),
               obscureText: true,
             ),
             const SizedBox(height: 24),

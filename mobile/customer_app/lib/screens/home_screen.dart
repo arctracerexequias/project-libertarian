@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:shared_core/shared_core.dart';
 
-const _brandBlue = Color(0xFF006996);
-const _brandBlueDark = Color(0xFF00577D);
+const _brandBlue = Color(0xFF006B8F);
+const _brandBlueDark = Color(0xFF006B8F);
 const _brandRed = Color(0xFFFF403D);
 const _pageBackground = Color(0xFFFDFDFD);
 
@@ -150,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _referFriend() async {
     const message =
-        'Try ODG for trusted home, vehicle, device, and personal services. '
+        'Try ICHTHYS for trusted home, vehicle, device, and personal services. '
         'Find help for home repairs and personal services.';
     await Clipboard.setData(const ClipboardData(text: message));
     if (!mounted) return;
@@ -202,7 +202,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             const SizedBox(height: 24),
                             const Text(
-                              'How can we help today?',
+                              'Fish for help.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: _brandBlue,
@@ -339,16 +339,19 @@ class _HomeHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          'ODG',
-          style: TextStyle(
-            color: _brandBlue,
-            fontFamily: 'serif',
-            fontWeight: FontWeight.w900,
-            fontSize: 36,
-            letterSpacing: -1.5,
-          ),
-        ),
+        const Flexible(
+            child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'ICHTHYS',
+                  style: TextStyle(
+                    color: _brandBlue,
+                    fontFamily: 'serif',
+                    fontWeight: FontWeight.w900,
+                    fontSize: 30,
+                    letterSpacing: -1.5,
+                  ),
+                ))),
         Semantics(
           button: true,
           label: unreadCount == 0
@@ -540,7 +543,7 @@ class CustomerNotificationsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Welcome to ODG',
+                          'Welcome to ICHTHYS',
                           style: TextStyle(
                             color: _brandBlueDark,
                             fontFamily: 'serif',

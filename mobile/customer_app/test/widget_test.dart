@@ -26,8 +26,8 @@ void main() {
       ),
     );
 
-    expect(find.text('ODG'), findsOneWidget);
-    expect(find.text('How can we help today?'), findsOneWidget);
+    expect(find.text('ICHTHYS'), findsOneWidget);
+    expect(find.text('Fish for help.'), findsOneWidget);
     expect(find.text('Home Repair'), findsOneWidget);
     expect(find.text('Vehicle Repair'), findsOneWidget);
     expect(find.text('Personal Services'), findsOneWidget);
@@ -165,7 +165,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 350));
     expect(find.text('Notifications'), findsOneWidget);
-    expect(find.text('Welcome to ODG'), findsOneWidget);
+    expect(find.text('Welcome to ICHTHYS'), findsOneWidget);
 
     await tester.tap(find.text('Mark all as read'));
     await tester.pump();

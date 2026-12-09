@@ -7,14 +7,48 @@ void main() {
   runApp(const CustomerApp());
 }
 
+ThemeData get _customerTheme {
+  const blue = Color(0xFF006B8F);
+  final scheme = ColorScheme.fromSeed(
+      seedColor: blue, primary: blue, surface: Colors.white);
+  final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: const BorderSide(color: blue, width: 2));
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    fontFamily: 'serif',
+    scaffoldBackgroundColor: Colors.white,
+    appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.white,
+        foregroundColor: blue,
+        centerTitle: true),
+    inputDecorationTheme: InputDecorationTheme(
+        border: border,
+        enabledBorder: border,
+        focusedBorder: border.copyWith(
+            borderSide: const BorderSide(color: blue, width: 3))),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+            backgroundColor: blue,
+            foregroundColor: Colors.white,
+            minimumSize: const Size(48, 48))),
+    filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+            backgroundColor: blue,
+            foregroundColor: Colors.white,
+            minimumSize: const Size(48, 48))),
+  );
+}
+
 class CustomerApp extends StatelessWidget {
   const CustomerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Libertarian Customer',
-      theme: AppTheme.lightTheme,
+      title: 'ICHTHYS',
+      theme: _customerTheme,
       debugShowCheckedModeBanner: false,
       home: const AuthWrapper(),
     );

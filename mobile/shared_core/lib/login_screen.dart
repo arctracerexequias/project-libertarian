@@ -118,12 +118,22 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Login as ${widget.role.toUpperCase()}')),
-      body: Padding(
+      appBar: AppBar(
+          title: Text(widget.role == 'customer'
+              ? 'ICHTHYS'
+              : 'Login as ${widget.role.toUpperCase()}')),
+      body: SingleChildScrollView(
+          child: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            if (widget.role == 'customer') ...[
+              const Icon(Icons.set_meal_outlined, size: 88),
+              const Text('Fish for help.',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 32),
+            ],
             TextField(
               controller: _emailController,
               decoration: const InputDecoration(
@@ -170,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }

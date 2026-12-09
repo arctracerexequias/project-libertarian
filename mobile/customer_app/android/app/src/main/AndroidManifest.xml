@@ -9,7 +9,7 @@
 
 
     <application
-        android:label="customer_app"
+        android:label="ICHTHYS"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">

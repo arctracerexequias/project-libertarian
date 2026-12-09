@@ -838,7 +838,7 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
         if (_step == _reviewStep) _buildReviewStep(),
         const SizedBox(height: 28),
         _NavigationButtons(
-          nextLabel: _step == _reviewStep ? 'GRIND!' : 'NEXT',
+          nextLabel: _step == _reviewStep ? 'FISH!' : 'NEXT',
           onBack: _back,
           onNext: _next,
         ),

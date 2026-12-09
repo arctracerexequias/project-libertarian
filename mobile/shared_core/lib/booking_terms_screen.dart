@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 const bookingTermsDraft = <(String, String)>[
   (
-    "Using ODG",
-    "ODG helps customers post service requests and connect with service providers. Posting a request does not guarantee that a provider will accept it or that work will begin immediately. Review the provider and agree on the work before the service starts."
+    "Using ICHTHYS",
+    "ICHTHYS helps customers post service requests and connect with service providers. Posting a request does not guarantee that a provider will accept it or that work will begin immediately. Review the provider and agree on the work before the service starts."
   ),
   (
     "Your request and authority",
@@ -19,11 +19,11 @@ const bookingTermsDraft = <(String, String)>[
   ),
   (
     "Safe and appropriate services",
-    "Provide safe access to the work location and disclose relevant hazards. Harassment, sexual requests, violence and unlawful work are prohibited. ODG bookings are not an emergency response service. For medical care or regulated work, confirm the provider has the qualifications required for the requested task. Arrange appropriate supervision and care instructions for children and vulnerable people."
+    "Provide safe access to the work location and disclose relevant hazards. Harassment, sexual requests, violence and unlawful work are prohibited. ICHTHYS bookings are not an emergency response service. For medical care or regulated work, confirm the provider has the qualifications required for the requested task. Arrange appropriate supervision and care instructions for children and vulnerable people."
   ),
   (
     "Personal information",
-    "Put contact details and relevant care information in the designated private fields, rather than in public titles or notes. Share only information needed to arrange and perform the service. Do not upload another person’s personal information or photos unless you have authority and a lawful basis to do so. A separate privacy notice must explain ODG’s handling of personal information before these terms are finalized."
+    "Put contact details and relevant care information in the designated private fields, rather than in public titles or notes. Share only information needed to arrange and perform the service. Do not upload another person’s personal information or photos unless you have authority and a lawful basis to do so. A separate privacy notice must explain ICHTHYS’s handling of personal information before these terms are finalized."
   ),
   (
     "Changes, cancellation and concerns",
@@ -31,7 +31,7 @@ const bookingTermsDraft = <(String, String)>[
   ),
   (
     "Your rights and updates",
-    "Nothing in these terms is intended to remove rights that cannot be excluded under applicable law. Final terms must identify ODG’s operating entity, contact details, effective date and how changes will be communicated. This draft is for review and does not establish a new acceptance requirement."
+    "Nothing in these terms is intended to remove rights that cannot be excluded under applicable law. Final terms must identify ICHTHYS’s operating entity, contact details, effective date and how changes will be communicated. This draft is for review and does not establish a new acceptance requirement."
   ),
 ];
 
