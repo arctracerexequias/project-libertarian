@@ -1,6 +1,6 @@
-# ODG — Service Marketplace Platform
+# Ichthys — Service Marketplace Platform
 
-ODG connects customers with local service providers and micro, small, and medium enterprises (MSMEs). Customers describe the work they need, propose a price, compare provider offers, and manage a booking through completion. Providers discover nearby opportunities, negotiate offers, track assigned work, and build their reputation.
+Ichthys connects customers with local service providers and micro, small, and medium enterprises (MSMEs). Customers describe the work they need, propose a price, compare provider offers, and manage a booking through completion. Providers discover nearby opportunities, negotiate offers, track assigned work, and build their reputation.
 
 The repository contains two Flutter apps, a Go microservices backend, an administrative web dashboard, and PostgreSQL/PostGIS storage. The platform is under active development; some features require deployment configuration or further integrations before production use.
 
@@ -340,4 +340,4 @@ docker compose down
 | [Booking terms draft](docs/booking-terms-draft.md) | Proposed wording and decisions still required before approval |
 | [Philippine operating-cost canvass](docs/operations-cost-canvass-ph.md) | Operating-cost planning assumptions |
 
-ODG's marketplace approach emphasizes negotiated pricing, reputation-based trust, and opportunities for local MSMEs.
+Ichthys's marketplace approach emphasizes negotiated pricing, reputation-based trust, and opportunities for local MSMEs.
