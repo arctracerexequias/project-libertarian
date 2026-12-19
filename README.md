@@ -224,7 +224,17 @@ scripts/build-mobile.sh both --api-base-url https://your-api-host/api/v1
 
 `--no-codesign` produces unsigned iOS `.app` bundles. Omit it for configured signing; IPA export and distribution remain separate steps. For `both`, each app builds Android then iOS while the two apps run concurrently. Dependencies are resolved before the builds start. The script waits for both apps and exits with an error if either fails.
 
-Artifacts stay in each app's `build/` directory. Separate build logs are saved under `build/mobile-builds/`; the script prints their location and the artifact directories. Build directories and Android/iOS packages are excluded by `.gitignore`. Run `scripts/build-mobile.sh --help` for all options.
+Choose a destination for finished artifacts with `--output-dir`:
+
+```bash
+scripts/build-mobile.sh android --debug --output-dir ./builds
+# On macOS, collect both Android and iOS outputs:
+scripts/build-mobile.sh both --no-codesign --api-base-url https://your-api-host/api/v1 --output-dir /path/to/mobile-artifacts
+```
+
+Artifacts are copied into `<output-dir>/<timestamp-pid>/<customer_app|provider_app>/<android|ios>/<debug|profile|release>/`. Android exports contain APKs or AABs; iOS exports contain `.app` bundles. Each run has its own directory to preserve earlier outputs. Relative destinations resolve from the directory where you invoke the script. Flutter's intermediate files remain in each app's `build/` directory; without `--output-dir`, the script reports those original locations.
+
+Separate build logs are saved under `build/mobile-builds/`; the script prints their location and the artifact directories. Build directories and Android/iOS packages are excluded by `.gitignore`, including the suggested `./builds` destination. Run `scripts/build-mobile.sh --help` for all options.
 
 ## Configuration
 
