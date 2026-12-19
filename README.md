@@ -232,6 +232,8 @@ scripts/build-mobile.sh android --debug --output-dir ./builds
 scripts/build-mobile.sh both --no-codesign --api-base-url https://your-api-host/api/v1 --output-dir /path/to/mobile-artifacts
 ```
 
+Android APK builds create branded copies such as `Ichthys_Customer_v1.0.0+1-debug.apk` and `Ichthys_Provider_v1.0.0+1-debug.apk` in each app's default `build/app/outputs/flutter-apk/` directory. The version comes from that app's `pubspec.yaml`; split APKs retain their architecture suffix. Flutter's standard `app-debug.apk` / `app-release.apk` files stay available for tooling. Custom naming runs after a successful Flutter build, without Gradle output-name overrides. When `--output-dir` is supplied, the script exports the branded APKs.
+
 Artifacts are copied into `<output-dir>/<timestamp-pid>/<customer_app|provider_app>/<android|ios>/<debug|profile|release>/`. Android exports contain APKs or AABs; iOS exports contain `.app` bundles. Each run has its own directory to preserve earlier outputs. Relative destinations resolve from the directory where you invoke the script. Flutter's intermediate files remain in each app's `build/` directory; without `--output-dir`, the script reports those original locations.
 
 Separate build logs are saved under `build/mobile-builds/`; the script prints their location and the artifact directories. Build directories and Android/iOS packages are excluded by `.gitignore`, including the suggested `./builds` destination. Run `scripts/build-mobile.sh --help` for all options.

@@ -55,6 +55,7 @@ Thumbs.db
 # Android and iOS build outputs (including manually copied packages)
 **/builds/
 **/.gradle/
+**/.kotlin/
 **/.cxx/
 **/.externalNativeBuild/
 **/ios/Pods/

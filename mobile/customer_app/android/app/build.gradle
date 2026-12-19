@@ -1,5 +1,6 @@
 plugins {
     id "com.android.application"
+    id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
 }
 
@@ -63,11 +64,4 @@ flutter {
 
 dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
-}
-
-android.applicationVariants.all { variant ->
-
-    variant.outputs.all {
-        outputFileName = "Customer_App_v1.0.apk"
-    }
 }

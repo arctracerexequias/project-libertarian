@@ -33,6 +33,8 @@ Examples:
 Android requires the Android SDK. iOS requires macOS, Xcode, and its Flutter
 platform prerequisites. Signed iOS builds also need configured signing teams.
 iOS output is an .app bundle; IPA export/distribution is a separate signing step.
+Android APK builds also create Ichthys_<Customer|Provider>_v<version>-<mode>.apk
+copies next to the standard Flutter APKs. Versions come from each pubspec.yaml.
 HELP
 }
 
@@ -114,6 +116,36 @@ for app in "${apps[@]}"; do
   fi
 done
 
+# Keep Flutter's app-<mode>.apk intact. Publish branded copies only after a
+# successful build, so Gradle and Flutter continue finding their normal outputs.
+name_apk_artifacts() {
+  named_artifacts=()
+  [[ "$target" == android && "$android_format" == apk ]] || return 0
+  case "$app" in
+    customer_app) app_role=Customer ;;
+    provider_app) app_role=Provider ;;
+    *) return 1 ;;
+  esac
+  app_version=$(awk '$1 == "version:" {gsub(/["\047]/, "", $2); print $2; exit}' "$repo_root/mobile/$app/pubspec.yaml")
+  [[ "$app_version" =~ ^[0-9][0-9A-Za-z.+_-]*$ ]] || {
+    printf 'Invalid or missing app version in %s/pubspec.yaml\n' "$app" >&2
+    return 1
+  }
+  apk_dir="$repo_root/mobile/$app/build/app/outputs/flutter-apk"
+  for artifact in "$apk_dir"/app*"-$mode.apk"; do
+    [[ -f "$artifact" ]] || continue
+    apk_basename=${artifact##*/}
+    named_apk="$apk_dir/Ichthys_${app_role}_v${app_version}${apk_basename#app}"
+    cp -p "$artifact" "$named_apk" || return 1
+    named_artifacts+=("$named_apk")
+    printf 'Named APK: %s\n' "$named_apk"
+  done
+  [[ ${#named_artifacts[@]} -gt 0 ]] || {
+    printf 'No Flutter APK output found for %s (%s).\n' "$app" "$mode" >&2
+    return 1
+  }
+}
+
 # Collect deliverables without changing Flutter's shared build-dir configuration.
 # A unique run directory prevents overwriting or mixing previous builds.
 collect_artifacts() {
@@ -124,7 +156,7 @@ collect_artifacts() {
   elif [[ "$android_format" == appbundle ]]; then
     artifacts=("$repo_root/mobile/$app/build/app/outputs/bundle/$mode/"*.aab)
   else
-    artifacts=("$repo_root/mobile/$app/build/app/outputs/flutter-apk/"*"-$mode.apk")
+    artifacts=("${named_artifacts[@]}")
   fi
   found=false
   for artifact in "${artifacts[@]}"; do
@@ -159,10 +191,10 @@ build_app() (
     "$flutter_bin" "${command_args[@]}" > "$log_dir/$app-$target.log" 2>&1 &
     child_pid=$!
     if wait "$child_pid"; then
-      if collect_artifacts >> "$log_dir/$app-$target.log" 2>&1; then
+      if { name_apk_artifacts && collect_artifacts; } >> "$log_dir/$app-$target.log" 2>&1; then
         printf 'PASS: %s / %s\n' "$app" "$target"
       else
-        printf 'FAIL: collecting %s / %s — see %s\n' "$app" "$target" "$log_dir/$app-$target.log" >&2
+        printf 'FAIL: publishing %s / %s — see %s\n' "$app" "$target" "$log_dir/$app-$target.log" >&2
         failed=1
       fi
     else
