@@ -1,5 +1,5 @@
 name: provider_app
-description: "A new Flutter project."
+description: "ICHTHYS service provider app for opportunities, offers, and assigned work."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -28,6 +28,8 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
   flutter:
     sdk: flutter
   shared_core:
@@ -39,6 +41,8 @@ dependencies:
   cupertino_icons: ^1.0.6
 
 dev_dependencies:
+  dio: ^5.9.2
+  flutter_secure_storage: ^9.2.4
   flutter_test:
     sdk: flutter
 

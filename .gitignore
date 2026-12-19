@@ -52,5 +52,17 @@ vendor/
 .DS_Store
 Thumbs.db
 
-# APK
+# Android and iOS build outputs (including manually copied packages)
+**/builds/
+**/.gradle/
+**/.cxx/
+**/.externalNativeBuild/
+**/ios/Pods/
+**/ios/DerivedData/
 *.apk
+*.aab
+*.apks
+*.ipa
+*.app/
+*.xcarchive/
+*.dSYM/

@@ -170,7 +170,7 @@ void main() {
 
     await tap(find.byType(DropdownButtonFormField<String>));
     await tap(find.text('Cash on Delivery (after service)').last);
-    await tap(find.text('GRIND!'));
+    await tap(find.text('FISH!'));
     expect(find.text('JOB REQUEST\nPOST FAILED!'), findsOneWidget);
     expect(created, 0);
     await tap(find.text('RETRY'));
@@ -178,7 +178,7 @@ void main() {
     await tap(find.text('BACK')); // Return to review, then inspect details.
     await tap(find.text('BACK'));
     await tap(find.text('NEXT'));
-    await tap(find.text('GRIND!'));
+    await tap(find.text('FISH!'));
     expect(find.text('JOB REQUEST\nSUCCESSFULLY\nPOSTED!'), findsOneWidget);
     expect(created, 1);
     expect(adapter.requests.length, 3);

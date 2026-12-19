@@ -38,6 +38,8 @@ The repository contains two Flutter apps, a Go microservices backend, an adminis
 
 ### Provider app
 
+The ICHTHYS provider app uses Discover, Jobs, Offers, and Profile tabs. Jobs separates active work (including disputes), completed services, and cancelled assignments.
+
 - **Nearby opportunities:** Map-based discovery and job lists with service-radius controls.
 - **Offers:** Accept a customer's offer directly or submit a proposed price; review submitted bids and counteroffers.
 - **Work management:** Assigned-job views and progress actions for travelling to the customer, starting work, and completing work.
@@ -202,6 +204,27 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080/api/v1
 For physical-device development, configure `GATEWAY_BIND_ADDRESS` to a reachable host interface and restart the gateway. The device must be able to reach that host. Release builds require HTTPS. WebSocket URLs are derived automatically from the API URL using `ws` or `wss`.
 
 Location, photo selection, biometric authentication, and native passkeys depend on device permissions, platform configuration, and hardware support. Follow [passkey setup](docs/passkeys-setup.md) before enabling native passkey sign-in.
+
+### Build both apps together
+
+From the repository root, build customer and provider Android release APKs concurrently:
+
+```bash
+scripts/build-mobile.sh android --api-base-url https://your-api-host/api/v1
+```
+
+For local debug APKs, use `scripts/build-mobile.sh android --debug`. Use `--android-format appbundle` for Android App Bundles. You can also set `API_BASE_URL` in your shell and select the Flutter executable with `FLUTTER_BIN`.
+
+On macOS with Xcode and the required Flutter platform tooling, build both iOS apps or both platforms:
+
+```bash
+scripts/build-mobile.sh ios --no-codesign --api-base-url https://your-api-host/api/v1
+scripts/build-mobile.sh both --api-base-url https://your-api-host/api/v1
+```
+
+`--no-codesign` produces unsigned iOS `.app` bundles. Omit it for configured signing; IPA export and distribution remain separate steps. For `both`, each app builds Android then iOS while the two apps run concurrently. Dependencies are resolved before the builds start. The script waits for both apps and exits with an error if either fails.
+
+Artifacts stay in each app's `build/` directory. Separate build logs are saved under `build/mobile-builds/`; the script prints their location and the artifact directories. Build directories and Android/iOS packages are excluded by `.gitignore`. Run `scripts/build-mobile.sh --help` for all options.
 
 ## Configuration
 
