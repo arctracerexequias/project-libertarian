@@ -123,17 +123,19 @@ class _JobDetailScreenState extends State<JobDetailScreen>
           checkout.scheme == 'https' &&
           checkout.host == 'checkout.stripe.com' &&
           await launchUrl(checkout, mode: LaunchMode.externalApplication)) {
-        if (mounted)
+        if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
               content: Text(
                   'Complete checkout, then return to check payment status.')));
+        }
       } else {
         throw StateError('Unable to open checkout');
       }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('Could not open checkout. Please try again.')));
+      }
     } finally {
       if (mounted) setState(() => _isFunding = false);
     }
@@ -375,7 +377,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: Colors.blue.shade300, width: 2),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)
+              BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10)
             ],
           ),
           child: ClipRRect(
@@ -396,7 +398,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
                       point: generalLatLng,
                       radius: 800, // 800 meter general zone
                       useRadiusInMeter: true,
-                      color: Colors.blue.withOpacity(0.2),
+                      color: Colors.blue.withValues(alpha: 0.2),
                       borderColor: Colors.blue,
                       borderStrokeWidth: 2,
                     ),
@@ -417,7 +419,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.green.shade300, width: 2),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)
+          BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10)
         ],
       ),
       child: ClipRRect(
@@ -496,7 +498,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                      color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -681,7 +683,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.green.withOpacity(0.1),
+                        color: Colors.green.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Row(
@@ -742,7 +744,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.blue.withOpacity(0.1),
+                        color: Colors.blue.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Row(
@@ -787,7 +789,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                          color: Colors.green.withOpacity(0.1),
+                          color: Colors.green.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8)),
                       child: const Row(
                         children: [
@@ -840,7 +842,7 @@ class _JobDetailScreenState extends State<JobDetailScreen>
                         width: double.infinity,
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                            color: Colors.blue.withOpacity(0.1),
+                            color: Colors.blue.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(8)),
                         child: const Row(
                           mainAxisAlignment: MainAxisAlignment.center,

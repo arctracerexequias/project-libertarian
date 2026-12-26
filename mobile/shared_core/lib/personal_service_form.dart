@@ -214,17 +214,21 @@ String? validatePersonalAnswers(String service, Map<String, dynamic> answers) {
     if (field.kind == ServiceFieldKind.number) {
       final count = int.tryParse(value.toString());
       final min = field.id == 'age' ? 0 : 1;
-      if (count == null || count < min || count > 120)
+      if (count == null || count < min || count > 120) {
         return 'Enter a valid number for ${field.label.toLowerCase()} (up to 120).';
+      }
     }
-    if (field.kind == ServiceFieldKind.choice && !field.options.contains(value))
+    if (field.kind == ServiceFieldKind.choice && !field.options.contains(value)) {
       return 'Select: ${field.label}.';
+    }
     if (field.kind == ServiceFieldKind.multiple &&
-        (value is! List || value.any((v) => !field.options.contains(v))))
+        (value is! List || value.any((v) => !field.options.contains(v)))) {
       return 'Select: ${field.label}.';
+    }
     if (field.kind == ServiceFieldKind.text &&
-        value.toString().length > field.maxLength)
+        value.toString().length > field.maxLength) {
       return '${field.label} is too long.';
+    }
   }
   if (service == 'Babysitting') {
     final ages = (answers['ages'] ?? '')

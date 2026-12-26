@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'marketplace_service.dart';
-import 'create_job_screen.dart';
 import 'models.dart';
 
 class RatingDialog extends StatefulWidget {

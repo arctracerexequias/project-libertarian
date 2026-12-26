@@ -149,11 +149,12 @@ class _ChatScreenState extends State<ChatScreen> {
           .map((json) => ChatMessage.fromJson(json))
           .where((message) => !known.contains(message.id))
           .toList();
-      if (messages.isNotEmpty)
+      if (messages.isNotEmpty) {
         setState(() {
           _items.addAll(messages);
           _sortItems();
         });
+      }
     } catch (_) {
       // Retry persisted messages on the next tick after a temporary outage.
     } finally {

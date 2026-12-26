@@ -200,8 +200,9 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
     _title.text = widget.initialTitle ?? '';
     _description.text = widget.initialDescription ?? '';
     final parts = widget.initialCategory?.split(' > ') ?? <String>[];
-    if (parts.length > 1 && parts.first == 'Personal Care')
+    if (parts.length > 1 && parts.first == 'Personal Care') {
       parts[1] = canonicalPersonalService(parts[1]);
+    }
     if (parts.isNotEmpty && _subcategories.containsKey(parts.first)) {
       _category = parts.first;
       _subcategory =
@@ -387,9 +388,10 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
         setState(() => _photos.add((name: file.name, bytes: bytes)));
       }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         _message(
             'Could not read photos. Check photo permissions and try again.');
+      }
     }
   }
 
@@ -421,8 +423,9 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
     setState(() => _isLocating = true);
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        if (mounted)
+        if (mounted) {
           _message('Turn on your phone’s location services and try again.');
+        }
         return;
       }
       var permission = await Geolocator.checkPermission();
@@ -483,13 +486,15 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
       _message(
           'Current address filled in. Check the details and add any missing unit, barangay, or city.');
     } on TimeoutException {
-      if (mounted)
+      if (mounted) {
         _message(
             'Location lookup timed out. Try again where GPS and internet are available.');
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         _message(
             'Could not look up your address. Check location access and internet, or enter it manually.');
+      }
     } finally {
       if (mounted) setState(() => _isLocating = false);
     }
@@ -1034,7 +1039,7 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
     return Column(
       children: [
         DropdownButtonFormField<String>(
-          value: _applianceBrand.text.isEmpty ? null : _applianceBrand.text,
+          initialValue: _applianceBrand.text.isEmpty ? null : _applianceBrand.text,
           isExpanded: true,
           hint: const Text('Brand'),
           items: brands
@@ -1162,7 +1167,7 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
     return Column(
       children: [
         DropdownButtonFormField<String>(
-          value: _applianceBrand.text.isEmpty ? null : _applianceBrand.text,
+          initialValue: _applianceBrand.text.isEmpty ? null : _applianceBrand.text,
           isExpanded: true,
           hint: const Text('Brand'),
           items: brands
@@ -1414,7 +1419,7 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
         if (_perWorker) ...[
           const SizedBox(height: 8),
           Text(
-            '${_effectiveWorkers} worker(s) • '
+            '$_effectiveWorkers worker(s) • '
             '₱${(_offerAmount ?? 0).toStringAsFixed(2)} each • '
             '₱${(_effectiveWorkers * (_offerAmount ?? 0)).toStringAsFixed(2)} ${_payment == null ? '' : 'via $_payment'}',
             textAlign: TextAlign.center,
@@ -1474,7 +1479,7 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
         _photoPreview(),
         const SizedBox(height: 24),
         DropdownButtonFormField<String>(
-          value: _payment,
+          initialValue: _payment,
           isExpanded: true,
           hint: const Text('Select Payment Option'),
           items: const [
@@ -1582,7 +1587,7 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
         if (_perWorker) ...[
           const SizedBox(height: 8),
           Text(
-            '${_effectiveWorkers} worker(s) • '
+            '$_effectiveWorkers worker(s) • '
             '₱${(_offerAmount ?? 0).toStringAsFixed(2)} each • '
             '₱${(_effectiveWorkers * (_offerAmount ?? 0)).toStringAsFixed(2)} ${_payment == null ? '' : 'via $_payment'}',
             textAlign: TextAlign.center,
@@ -2510,7 +2515,7 @@ class _TermsNotice extends StatelessWidget {
       '${personal ? 'Offer includes labor, travel and essentials.' : pickup ? 'Offer covers labor and requested pickup. Parts are separate unless agreed with the provider.' : 'Offer covers labor only. Materials are separate unless agreed with the provider.'}\n'
       'Providers may propose a different amount. You choose whether to accept their offer. Payment is arranged after a provider is selected.',
       textAlign: TextAlign.center,
-      style: TextStyle(color: _odgBlue, fontSize: 11),
+      style: const TextStyle(color: _odgBlue, fontSize: 11),
     );
   }
 }

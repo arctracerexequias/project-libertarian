@@ -129,8 +129,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (_isLoading)
+    if (_isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
 
     if (_profile == null) {
       return Scaffold(
@@ -458,9 +459,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
         onPressed: () async {
           await _biometricService.clearSettings();
           await _authService.logout();
-          if (mounted)
+          if (mounted) {
             Navigator.of(context)
                 .pushNamedAndRemoveUntil('/', (route) => false);
+          }
         },
       ),
     );
@@ -472,9 +474,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (mounted) setState(() => _isLoading = false);
     if (success) {
       await _loadProfile();
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('Verification request submitted for review.')));
+      }
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text(

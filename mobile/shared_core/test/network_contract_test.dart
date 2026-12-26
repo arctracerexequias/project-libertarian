@@ -4,8 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_core/shared_core.dart';
-import 'package:shared_core/boost_service.dart';
-import 'package:shared_core/network_service.dart';
 
 class RecordingAdapter implements HttpClientAdapter {
   RequestOptions? request;

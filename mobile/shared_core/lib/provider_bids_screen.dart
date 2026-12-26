@@ -82,14 +82,16 @@ class _ProviderBidsScreenState extends State<ProviderBidsScreen> {
           .counterOffer(bid.id, result['amount'], reason: result['reason']);
       if (!mounted) return;
       if (success) {
-        if (mounted)
+        if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Counter offer sent!')));
+        }
         _fetchBids();
       } else {
-        if (mounted)
+        if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Failed to send counter offer.')));
+        }
       }
     }
   }
@@ -160,7 +162,7 @@ class _ProviderBidsScreenState extends State<ProviderBidsScreen> {
                                         horizontal: 8, vertical: 4),
                                     decoration: BoxDecoration(
                                       color: _getStatusColor(bid.status)
-                                          .withOpacity(0.1),
+                                          .withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(

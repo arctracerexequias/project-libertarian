@@ -6,10 +6,10 @@ class BiometricLockScreen extends StatefulWidget {
   final VoidCallback onSignOut;
 
   const BiometricLockScreen({
-    Key? key,
+    super.key,
     required this.onUnlockSuccess,
     required this.onSignOut,
-  }) : super(key: key);
+  });
 
   @override
   State<BiometricLockScreen> createState() => _BiometricLockScreenState();
@@ -63,15 +63,15 @@ class _BiometricLockScreenState extends State<BiometricLockScreen> {
             child: Container(
               padding: const EdgeInsets.all(32.0),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.05),
+                color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(24.0),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.1),
+                  color: Colors.white.withValues(alpha: 0.1),
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.3),
+                    color: Colors.black.withValues(alpha: 0.3),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
                   ),
@@ -85,10 +85,10 @@ class _BiometricLockScreenState extends State<BiometricLockScreen> {
                     width: 90,
                     height: 90,
                     decoration: BoxDecoration(
-                      color: Colors.indigo.withOpacity(0.15),
+                      color: Colors.indigo.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: Colors.indigoAccent.withOpacity(0.4),
+                        color: Colors.indigoAccent.withValues(alpha: 0.4),
                         width: 2,
                       ),
                     ),
@@ -114,7 +114,7 @@ class _BiometricLockScreenState extends State<BiometricLockScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 15,
-                      color: Colors.white.withOpacity(0.7),
+                      color: Colors.white.withValues(alpha: 0.7),
                     ),
                   ),
                   const SizedBox(height: 32),
@@ -147,7 +147,7 @@ class _BiometricLockScreenState extends State<BiometricLockScreen> {
                   const SizedBox(height: 16),
                   TextButton.icon(
                     style: TextButton.styleFrom(
-                      foregroundColor: Colors.white.withOpacity(0.5),
+                      foregroundColor: Colors.white.withValues(alpha: 0.5),
                       minimumSize: const Size(double.infinity, 44),
                     ),
                     onPressed: widget.onSignOut,
